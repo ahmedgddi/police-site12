@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>San Andreas Police Department</title>
+    
+    <!-- Meta Tags for SEO & Social Sharing -->
+    <meta property="og:title" content="San Andreas Police Department" />
+    <meta property="og:description" content="الموقع الرسمي لشرطة سنادرياس - انضم إلينا الآن!" />
+    <meta property="og:image" content="https://cdn.discordapp.com/attachments/1125842507859775518/1482467935581638857/SAPD.webp" />
+    <meta name="theme-color" content="#c5a35d">
+    
+    <!-- External Assets -->
+    <link rel="icon" type="image/webp" href="https://cdn.discordapp.com/attachments/1125842507859775518/1482467935581638857/SAPD.webp">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #c5a35d;
+            --primary-glow: rgba(197, 163, 93, 0.4);
+            --bg-dark: #020617;
+            --card-bg: rgba(15, 23, 42, 0.85);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --danger: #ef4444;
+            --success: #22c55e;
+            --accent-blue: #3b82f6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        
+        body { 
+            background: var(--bg-dark); 
+            color: var(--text-main); 
+            overflow-x: hidden; 
+            min-height: 100vh;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Background Pattern */
+        body::before {
+            content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(197, 163, 93, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 40%),
+                url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+            z-index: -1;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; width: 100%; height: 85px; 
+            background: rgba(2, 6, 23, 0.95);
+            backdrop-filter: blur(15px); display: flex; justify-content: space-between; align-items: center;
+            padding: 0 5%; z-index: 1000; border-bottom: 2px solid var(--primary-glow);
+        }
+
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo-img { width: 45px; filter: drop-shadow(0 0 8px var(--primary)); }
+        .logo-text { font-size: 1.5rem; font-weight: 900; color: var(--primary); letter-spacing: 0.5px; }
+
+        .nav-links { display: flex; gap: 8px; }
+        .nav-links a { 
+            text-decoration: none; color: var(--text-dim); font-weight: 700; 
+            padding: 8px 18px; border-radius: 8px; cursor: pointer;
+            transition: all 0.3s ease; position: relative; font-size: 0.95rem;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); background: rgba(197, 163, 93, 0.1); }
+        .nav-links a.active::after {
+            content: ""; position: absolute; bottom: -5px; left: 20%; width: 60%; height: 2px; 
+            background: var(--primary); box-shadow: 0 0 10px var(--primary);
+        }
+
+        /* Containers & Sections */
+        .container { max-width: 1200px; margin: 120px auto 60px; padding: 0 20px; }
+        section { display: none; opacity: 0; transform: translateY(10px); transition: 0.4s ease; }
+        section.active { display: block; animation: sectionEnter 0.5s forwards; }
+        @keyframes sectionEnter { to { opacity: 1; transform: translateY(0); } }
+
+        /* Panels */
+        .glass-panel { 
+            background: var(--card-bg); border-radius: 20px; 
+            border: 1px solid rgba(255, 255, 255, 0.05); 
+            backdrop-filter: blur(20px); padding: 40px; 
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            margin-bottom: 30px;
+        }
+
+        /* Hero */
+        .hero-section { text-align: center; margin-bottom: 60px; }
+        .hero-title { 
+            font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900; 
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #fff 50%, var(--primary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        /* Features */
+        .grid-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-top: 40px; }
+        .feature-card {
+            background: rgba(255,255,255,0.02); padding: 30px; border-radius: 15px;
+            border-right: 4px solid var(--primary); transition: 0.3s ease;
+        }
+        .feature-card:hover { background: rgba(197, 163, 93, 0.05); transform: translateY(-5px); }
+        .feature-card i { font-size: 2.2rem; color: var(--primary); margin-bottom: 15px; display: block; }
+        .feature-card h3 { font-size: 1.4rem; margin-bottom: 10px; color: #fff; }
+
+        /* Staff Cards */
+        .officer-display { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; }
+        .rank-card {
+            background: rgba(15, 23, 42, 0.6); border-radius: 15px; padding: 20px; text-align: center;
+            border: 1px solid rgba(197, 163, 93, 0.15); transition: 0.4s;
+        }
+        .rank-card:hover { border-color: var(--primary); transform: translateY(-10px); }
+        .rank-card img { width: 100%; border-radius: 12px; margin-bottom: 15px; background: #000; }
+        .rank-card h4 { font-size: 1.2rem; color: #fff; }
+        .rank-card span { color: var(--primary); font-weight: 800; font-size: 0.8rem; text-transform: uppercase; }
+
+        /* UI Elements */
+        .btn-prime {
+            background: linear-gradient(135deg, #d4af37, #aa8a2e);
+            color: #000; border: none; padding: 15px 30px; border-radius: 10px;
+            font-weight: 900; font-size: 1rem; cursor: pointer;
+            transition: 0.3s; width: 100%; box-shadow: 0 8px 15px var(--primary-glow);
+        }
+        .btn-prime:hover { filter: brightness(1.2); transform: translateY(-2px); }
+
+        .admin-table { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
+        .admin-table th { padding: 15px; color: var(--primary); font-size: 0.85rem; text-align: center; }
+        .admin-table td { background: rgba(255,255,255,0.03); padding: 15px; text-align: center; }
+        .admin-table td:first-child { border-radius: 0 10px 10px 0; }
+        .admin-table td:last-child { border-radius: 10px 0 0 10px; }
+
+        input, textarea, select {
+            width: 100%; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1);
+            padding: 14px; border-radius: 8px; color: #fff; margin-bottom: 15px; outline: none; transition: 0.2s;
+        }
+        input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 10px var(--primary-glow); }
+
+        .discord-btn {
+            position: fixed; bottom: 30px; left: 30px; width: 60px; height: 60px;
+            background: #5865F2; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.6rem; box-shadow: 0 10px 20px rgba(88, 101, 242, 0.3);
+            transition: 0.4s; z-index: 1000; text-decoration: none;
+        }
+        .discord-btn:hover { transform: scale(1.1) rotate(15deg); }
+
+        footer { text-align: center; padding: 40px 0; color: var(--text-dim); font-size: 0.9rem; }
+
+        /* Status Badge */
+        .status-badge { padding: 4px 12px; border-radius: 15px; font-size: 0.75rem; font-weight: 700; color: #000; }
+
+        @media (max-width: 768px) {
+            nav { padding: 0 3%; }
+            .nav-links a { padding: 8px 10px; font-size: 0.85rem; }
+            .logo-text { display: none; }
+            .glass-panel { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo-area">
+        <img src="https://cdn.discordapp.com/attachments/1125842507859775518/1482467935581638857/SAPD.webp?ex=69b7b81a&is=69b6669a&hm=31b96d9d8446c39eee552766434b4c948db826b29d60ff29fa13c22db1e32716&" class="logo-img" alt="SAPD Logo">
+        <div class="logo-text">San Andreas</div>
+    </div>
+    <div class="nav-links">
+        <a onclick="showPage('home', this)" class="active"><i class="fas fa-home"></i> الرئيسية</a>
+        <a onclick="showPage('rules', this)"><i class="fas fa-book"></i> الأنظمة</a>
+        <a onclick="showPage('schedule', this)"><i class="fas fa-calendar-alt"></i> الجدول</a>
+        <a onclick="showPage('apply', this)"><i class="fas fa-user-plus"></i> التقديم</a>
+        <a id="adm-nav" onclick="showPage('admin', this)" style="display:none; color: var(--primary);"><i class="fas fa-user-shield"></i> الإدارة</a>
+        <a id="login-nav" onclick="showPage('login', this)"><i class="fas fa-sign-in-alt"></i> الدخول</a>
+    </div>
+</nav>
+
+<a href="https://discord.gg/TPzHmfXX" target="_blank" class="discord-btn">
+    <i class="fab fa-discord"></i>
+</a>
+
+<div class="container">
+    <!-- Home Section -->
+    <section id="home" class="active">
+        <div class="hero-section">
+            <h1 class="hero-title"> شرطة سنادرياس </h1>
+            <p style="color: var(--text-dim); font-size: 1.1rem; max-width: 700px; margin: auto;">منظومة أمنية متكاملة لفرض النظام وتحقيق العدالة بأعلى معايير الاحترافية الميدانية.</p>
+        </div>
+
+        <div class="grid-features">
+            <div class="feature-card">
+                <i class="fas fa-eye"></i>
+                <h3>الرؤية الذكية</h3>
+                <p>تطبيق استراتيجيات أمنية متطورة لرصد الجريمة بشكل استباقي في كافة الأنحاء.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>القيم الجوهرية</h3>
+                <p>العدالة والشفافية هما المحرك الأساسي لعملنا مع كافة أفراد المجتمع.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-gavel"></i>
+                <h3>سيادة القانون</h3>
+                <p>نعمل لضمان بيئة آمنة تضمن حقوق الجميع دون استثناء تحت مظلة القانون.</p>
+            </div>
+        </div>
+
+        <h2 style="text-align:center; color:var(--primary); margin: 60px 0 30px; font-weight:900;">القيادة العليا</h2>
+        <div class="officer-display">
+            <div class="rank-card">
+                <img src="https://cdn.discordapp.com/attachments/1125842507859775518/1482467935581638857/SAPD.webp?ex=69b7b81a&is=69b6669a&hm=31b96d9d8446c39eee552766434b4c948db826b29d60ff29fa13c22db1e32716&" alt="Commissioner">
+                <h4>شاغر</h4>
+                <span>Police Commissioner</span>
+            </div>
+            <div class="rank-card">
+                <img src="https://cdn.discordapp.com/attachments/1125842507859775518/1482467935581638857/SAPD.webp?ex=69b7b81a&is=69b6669a&hm=31b96d9d8446c39eee552766434b4c948db826b29d60ff29fa13c22db1e32716&" alt="Asst Commissioner">
+                <h4>شاغر</h4>
+                <span>Asst. Commissioner</span>
+            </div>
+            <div class="rank-card">
+                <img src="https://cdn.discordapp.com/attachments/1125842507859775518/1482467935581638857/SAPD.webp?ex=69b7b81a&is=69b6669a&hm=31b96d9d8446c39eee552766434b4c948db826b29d60ff29fa13c22db1e32716&" alt="Chief">
+                <h4>شاغر</h4>
+                <span>Chief of Police</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rules Section -->
+    <section id="rules">
+        <div class="glass-panel" style="padding: 10px;">
+            <iframe src="https://docs.google.com/document/d/1EBQ-r42mhX8pUonMuDx27duRqP2_lNoZ1WnZze5wOHI/edit?tab=t.0" style="width:100%; height:750px; border:none; border-radius:10px;"></iframe>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="schedule">
+        <div class="glass-panel" style="padding: 10px;">
+            <h2 style="color:var(--primary); text-align:center; margin: 15px 0;"><i class="fas fa-clock"></i> الجدول الميداني </h2>
+            <iframe src="https://docs.google.com/spreadsheets/d/1bN6YUMnAyKQwO0Ql9aia--hsruWMyOct6neaQ7rFnhE/edit?gid=886854859#gid=886854859" style="width:100%; height:700px; border:none; border-radius:10px;"></iframe>
+        </div>
+    </section>
+
+    <!-- Application Section -->
+    <section id="apply">
+        <div id="apply-locked" class="glass-panel" style="max-width: 500px; margin: auto; text-align: center;">
+            <i class="fas fa-lock" style="font-size: 3.5rem; color: var(--primary); margin-bottom: 20px;"></i>
+            <h2>الدخول محمي</h2>
+            <p style="color:var(--text-dim); margin: 15px 0;">يتطلب تقديم الطلب تسجيل الدخول إلى النظام الأمني الرسمي.</p>
+            <button class="btn-prime" onclick="showPage('login')">تسجيل الدخول</button>
+        </div>
+        
+        <div id="apply-interface" style="display: none;">
+            <div id="status-area"></div>
+            <div id="form-container" class="glass-panel" style="max-width: 700px; margin: auto;">
+                <h2 style="text-align:center; color:var(--primary); margin-bottom:30px;">استمارة الانضمام الرسمية</h2>
+                <div style="text-align: right;">
+                    <label>الاسم الحقيقي</label>
+                    <input type="text" id="fn" placeholder="الاسم الكامل">
+
+                    <label>العمر الفعلي</label>
+                    <input type="number" id="fa" placeholder="مثال: 22">
+
+                    <label>اسم الشخصية (IC)</label>
+                    <input type="text" id="char_name" placeholder="الاسم داخل اللعبة">
+
+                    <label>رقم الهوية</label>
+                    <input type="text" id="citizen_id" placeholder="رقم الهوية">
+
+                    <label>لماذا ترغب في الانضمام؟</label>
+                    <textarea id="reason" rows="3" placeholder="اشرح لنا دوافعك"></textarea>
+
+                    <label>ماذا ستقدم كضابط شرطة؟</label>
+                    <textarea id="contribution" rows="3" placeholder="مهاراتك وإضافتك للفريق"></textarea>
+
+                    <label>الخيار المفضل للوظيفة الجانبية</label>
+                    <select id="side_job">
+                        <option value="">-- اختر المسار --</option>
+                        <option value="سحب وحجز المركبات">سحب وحجز المركبات</option>
+                        <option value="الإرسال">الإرسال</option>
+                        <option value="خدمة المكاتب">خدمة المكاتب</option>
+                    </select>
+
+                    <label>عدد الساعات الأسبوعية المتاحة</label>
+                    <input type="text" id="hours" placeholder="مثال: 25 ساعة">
+
+                    <button class="btn-prime" onclick="submitApp()">إرسال الطلب للقيادة</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Section -->
+    <section id="admin">
+        <div id="academy-tools">
+            <div class="glass-panel">
+                <h2 style="color:var(--primary); margin-bottom:20px;"><i class="fas fa-inbox"></i> طلبات التوظيف الجديدة</h2>
+                <div style="overflow-x: auto;">
+                    <table class="admin-table">
+                        <thead><tr><th>المتقدم</th><th>التفاصيل</th><th>القرار</th></tr></thead>
+                        <tbody id="app-list"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="glass-panel">
+                <h2 style="color:var(--accent-blue); margin-bottom:20px;"><i class="fas fa-archive"></i> أرشيف الطلبات</h2>
+                <div style="overflow-x: auto;">
+                    <table class="admin-table">
+                        <thead><tr><th>المستخدم</th><th>الشخصية</th><th>إدارة</th></tr></thead>
+                        <tbody id="app-archive-list"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="admin-only-tools" style="display: none;">
+            <div class="glass-panel">
+                <h2 style="color:var(--primary); margin-bottom:20px;"><i class="fas fa-users-cog"></i> سجل الأفراد والمصرح لهم</h2>
+                <div style="overflow-x: auto;">
+                    <table class="admin-table">
+                        <thead><tr><th>الاسم</th><th>كلمة المرور</th><th>الرتبة</th><th>إجراء</th></tr></thead>
+                        <tbody id="user-list"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="glass-panel" style="border-color: rgba(239, 68, 68, 0.3);">
+                <h2 style="color:var(--danger); margin-bottom:20px;"><i class="fas fa-user-lock"></i> القائمة السوداء</h2>
+                <table class="admin-table">
+                    <thead><tr><th>الاسم</th><th>الحالة</th><th>إجراء</th></tr></thead>
+                    <tbody id="ban-list"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Section -->
+    <section id="login">
+        <div class="glass-panel" style="max-width: 400px; margin: auto;">
+            <div id="l-box">
+                <h2 style="text-align:center; color:var(--primary); margin-bottom:25px;">نظام الدخول الموحد</h2>
+                <input type="text" id="ln" placeholder="اسم المستخدم">
+                <input type="password" id="lp" placeholder="كلمة المرور">
+                <button class="btn-prime" onclick="handleLogin()">تسجيل دخول</button>
+                <p onclick="toggleAuth(true)" style="text-align:center; margin-top:20px; color:var(--text-dim); cursor:pointer; font-size:0.9rem;">
+                    ليس لديك حساب؟ <span style="color:var(--primary)">إنشاء ملف جديد</span>
+                </p>
+            </div>
+            <div id="r-box" style="display:none;">
+                <h2 style="text-align:center; color:var(--primary); margin-bottom:25px;">إنشاء ملف أمني</h2>
+                <input type="text" id="rn" placeholder="اسم المستخدم">
+                <input type="password" id="rp" placeholder="كلمة المرور">
+                <button class="btn-prime" onclick="handleReg()">تسجيل البيانات</button>
+                <p onclick="toggleAuth(false)" style="text-align:center; margin-top:20px; color:var(--text-dim); cursor:pointer;">العودة للدخول</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <p>© 2026 إدارة شرطة لوس سانتوس - القيادة العليا</p>
+    <p style="margin-top: 5px; font-size: 0.75rem; color: #4b5563;">خاضع لأنظمة التشفير للأمن الداخلي</p>
+</footer>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getDatabase, ref, set, get, update, remove, onValue } 
+    from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyDuq6Z1hYJaTRgos66nOt9EStV5EnZGP78",
+        authDomain: "lspd-system-ec888.firebaseapp.com",
+        databaseURL: "https://lspd-system-ec888-default-rtdb.firebaseio.com",
+        projectId: "lspd-system-ec888",
+        storageBucket: "lspd-system-ec888.firebasestorage.app",
+        messagingSenderId: "616433565893",
+        appId: "1:616433565893:web:0a5d025e918c0ce46330ac"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const ROOT_ADMIN = { u: "police", p: "3082009M" };
+    let session = JSON.parse(sessionStorage.getItem('LSPD_SESS')) || null;
+
+    // Navigation Logic
+    window.showPage = (id, el) => {
+        document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        if(el) {
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            el.classList.add('active');
+        }
+        if(id === 'admin') syncAdminData();
+        if(id === 'apply') updateApplyStatus();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // Auth Logic
+    window.handleLogin = async () => {
+        const n = document.getElementById('ln').value.trim();
+        const p = document.getElementById('lp').value.trim();
+        
+        if(n === ROOT_ADMIN.u && p === ROOT_ADMIN.p) {
+            session = {name: "المفوض العام", role: 'admin'};
+            sessionStorage.setItem('LSPD_SESS', JSON.stringify(session));
+            location.reload();
+            return;
+        }
+
+        const snapshot = await get(ref(db, 'users/' + n));
+        if (snapshot.exists()) {
+            const userData = snapshot.val();
+            const banCheck = await get(ref(db, 'blacklist/' + n));
+            if(banCheck.exists()) {
+                alert("تنبيه: هذا الحساب مدرج في القائمة السوداء.");
+                return;
+            }
+            
+            if(userData.pass === p) {
+                session = userData;
+                sessionStorage.setItem('LSPD_SESS', JSON.stringify(session));
+                location.reload();
+            } else alert("بيانات الدخول غير صحيحة.");
+        } else alert("الحساب غير مسجل في النظام.");
+    };
+
+    window.handleReg = async () => {
+        const n = document.getElementById('rn').value.trim();
+        const p = document.getElementById('rp').value.trim();
+        
+        if(!n || !p) return alert("يرجى إكمال الحقول المطلوبة.");
+
+        const check = await get(ref(db, 'users/' + n));
+        if(check.exists()) return alert("اسم المستخدم مستخدم بالفعل.");
+
+        await set(ref(db, 'users/' + n), { 
+            name: n, 
+            pass: p, 
+            role: 'user', 
+            status: 'none'
+        });
+        
+        alert("تم إنشاء الحساب بنجاح. يمكنك الآن تسجيل الدخول.");
+        location.reload();
+    };
+
+    // Application Submission
+    window.submitApp = async () => {
+        const data = {
+            fn: document.getElementById('fn').value.trim(),
+            fa: document.getElementById('fa').value.trim(),
+            char_name: document.getElementById('char_name').value.trim(),
+            citizen_id: document.getElementById('citizen_id').value.trim(),
+            reason: document.getElementById('reason').value.trim(),
+            contribution: document.getElementById('contribution').value.trim(),
+            side_job: document.getElementById('side_job').value,
+            hours: document.getElementById('hours').value.trim()
+        };
+        
+        for (let key in data) { if (!data[key]) { alert("يرجى إكمال الاستمارة بالكامل."); return; } }
+        
+        await set(ref(db, 'apps/' + session.name), { owner: session.name, ...data });
+        await update(ref(db, 'users/' + session.name), { status: 'جاري المراجعة' });
+        
+        alert("تم إرسال ملفك بنجاح للأكاديمية.");
+        location.reload();
+    };
+
+    // Admin Synchronisation
+    async function syncAdminData() {
+        onValue(ref(db, '/'), (snapshot) => {
+            const data = snapshot.val() || {};
+            if (session && (session.role === 'admin' || session.role === 'academic')) {
+                renderApps(data.apps || {});
+                renderArchive(data.apps || {}); 
+            }
+            if(session && session.role === 'admin') {
+                renderUsers(data.users || {});
+                renderBlacklist(data.blacklist || {});
+            }
+        });
+    }
+
+    function renderApps(appsObj) {
+        const list = document.getElementById('app-list');
+        list.innerHTML = Object.entries(appsObj).map(([key, ap]) => `
+            <tr>
+                <td>${ap.char_name || key}</td>
+                <td style="font-size:0.75rem; text-align:right;">
+                    <b>العمر:</b> ${ap.fa} | <b>الهوية:</b> ${ap.citizen_id}<br>
+                    <b>السبب:</b> ${ap.reason.substring(0,30)}...
+                </td>
+                <td>
+                    <button onclick="admDecision('${key}','accepted')" style="background:var(--success); color:#000; border:none; padding:6px 12px; border-radius:5px; cursor:pointer; font-weight:700;">قبول</button>
+                    <button onclick="admDecision('${key}','rejected')" style="background:var(--danger); color:#fff; border:none; padding:6px 12px; border-radius:5px; cursor:pointer;">رفض</button>
+                </td>
+            </tr>`).join('') || '<tr><td colspan="3">لا توجد طلبات جديدة</td></tr>';
+    }
+
+    function renderArchive(appsObj) {
+        const list = document.getElementById('app-archive-list');
+        list.innerHTML = Object.entries(appsObj).map(([key, ap]) => `
+            <tr>
+                <td>${key}</td>
+                <td>${ap.char_name || key}</td>
+                <td><button onclick="deleteAppRecord('${key}')" style="background:none; border:none; color:var(--danger); cursor:pointer;"><i class="fas fa-trash"></i></button></td>
+            </tr>`).join('') || '<tr><td colspan="3">الأرشيف فارغ</td></tr>';
+    }
+
+    window.admDecision = async (userKey, res) => {
+        await update(ref(db, 'users/' + userKey), { status: (res === 'accepted' ? 'مقبول' : 'مرفوض') });
+        await remove(ref(db, 'apps/' + userKey));
+        alert("تم تحديث حالة الطلب.");
+    };
+
+    window.deleteAppRecord = async (key) => {
+        if(confirm("حذف السجل نهائياً؟")) await remove(ref(db, 'apps/' + key));
+    };
+
+    function renderUsers(usersObj) {
+        const list = document.getElementById('user-list');
+        list.innerHTML = Object.entries(usersObj).map(([key, u]) => `
+            <tr>
+                <td><input type="text" value="${u.name}" id="u-n-${key}" style="margin:0; padding:5px; font-size:0.8rem;"></td>
+                <td><input type="text" value="${u.pass}" id="u-p-${key}" style="margin:0; padding:5px; font-size:0.8rem;"></td>
+                <td><select id="u-r-${key}" style="margin:0; padding:5px; font-size:0.8rem;">
+                    <option value="user" ${u.role=='user'?'selected':''}>مواطن</option>
+                    <option value="academic" ${u.role=='academic'?'selected':''}>أكاديمية</option>
+                    <option value="admin" ${u.role=='admin'?'selected':''}>إدارة</option>
+                </select></td>
+                <td>
+                    <button onclick="dbUpdateUser('${key}')" style="color:var(--success); border:none; background:none; cursor:pointer;"><i class="fas fa-save"></i></button>
+                    <button onclick="dbBanUser('${key}')" style="color:var(--danger); border:none; background:none; cursor:pointer;"><i class="fas fa-user-slash"></i></button>
+                </td>
+            </tr>`).join('');
+    }
+
+    window.dbUpdateUser = async (key) => {
+        const name = document.getElementById(`u-n-${key}`).value;
+        const pass = document.getElementById(`u-p-${key}`).value;
+        const role = document.getElementById(`u-r-${key}`).value;
+        await update(ref(db, 'users/' + key), { name, pass, role });
+        alert("تم تحديث البيانات.");
+    };
+
+    window.dbBanUser = async (key) => {
+        if(confirm("حظر هذا المستخدم من النظام؟")) {
+            await set(ref(db, 'blacklist/' + key), { name: key });
+            await remove(ref(db, 'users/' + key));
+            alert("تم الحظر.");
+        }
+    };
+
+    function renderBlacklist(banObj) {
+        const list = document.getElementById('ban-list');
+        list.innerHTML = Object.entries(banObj).map(([key]) => `
+            <tr><td>${key}</td><td><span style="color:var(--danger)">محظور</span></td><td><button onclick="dbUnban('${key}')" style="background:var(--success); border:none; padding:4px 8px; border-radius:4px; font-size:0.7rem;">إلغاء</button></td></tr>`).join('');
+    }
+
+    window.dbUnban = async (key) => { await remove(ref(db, 'blacklist/' + key)); };
+
+    // Application UI Status
+    async function updateApplyStatus() {
+        if(!session) return;
+        if(session.role === "admin" || session.role === "academic") {
+            document.getElementById('status-area').innerHTML = `<div class="glass-panel" style="color:var(--primary); text-align:center;">نظام الإدارة - التقديم مغلق لك</div>`;
+            document.getElementById('form-container').style.display='none';
+            return;
+        }
+        const snap = await get(ref(db, 'users/' + session.name));
+        const uData = snap.val();
+        const area = document.getElementById('status-area'), form = document.getElementById('form-container');
+        if(!uData.status || uData.status === 'none') { 
+            area.innerHTML = ""; form.style.display='block'; 
+        } else {
+            const color = uData.status === 'مقبول' ? 'var(--success)' : (uData.status === 'مرفوض' ? 'var(--danger)' : 'var(--primary)');
+            area.innerHTML = `<div class="glass-panel" style="text-align:center;">حالة الملف الأمني: <span class="status-badge" style="background:${color}">${uData.status}</span></div>`;
+            form.style.display='none';
+        }
+    }
+
+    // Auth Switcher
+    window.toggleAuth = (s) => { 
+        document.getElementById('l-box').style.display = s ? 'none' : 'block'; 
+        document.getElementById('r-box').style.display = s ? 'block' : 'none'; 
+    };
+
+    // Session Init
+    if(session) {
+        const loginNav = document.getElementById('login-nav');
+        loginNav.innerHTML = `<i class="fas fa-power-off"></i> خروج`;
+        loginNav.style.color = "var(--danger)";
+        loginNav.onclick = () => { sessionStorage.clear(); location.reload(); };
+        
+        if(session.role === 'admin' || session.role === 'academic') { 
+            document.getElementById('adm-nav').style.display = 'block'; 
+        }
+        
+        if(session.role === 'admin') { 
+            document.getElementById('admin-only-tools').style.display = 'block'; 
+        }
+        
+        document.getElementById('apply-locked').style.display='none'; 
+        document.getElementById('apply-interface').style.display='block';
+    }
+</script>
+</body>
+</html>
